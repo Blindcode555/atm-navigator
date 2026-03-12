@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATM Navigator — Idea Operating System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══ BOOT OVERLAY ══ -->
+  <div class="boot-overlay" id="boot-overlay" aria-hidden="true">
+    <div class="boot-inner">
+      <div class="boot-sigil">
+        <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+          <circle cx="26" cy="26" r="24" stroke="var(--teal)" stroke-width="1.5"/>
+          <circle cx="26" cy="26" r="4.5" fill="var(--teal)"/>
+          <line x1="26" y1="2"  x2="26" y2="15" stroke="var(--teal)" stroke-width="2"   stroke-linecap="round"/>
+          <line x1="26" y1="37" x2="26" y2="50" stroke="var(--teal)" stroke-width="1"   stroke-linecap="round" opacity=".35"/>
+          <line x1="2"  y1="26" x2="15" y2="26" stroke="var(--teal)" stroke-width="1"   stroke-linecap="round" opacity=".35"/>
+          <line x1="37" y1="26" x2="50" y2="26" stroke="var(--teal)" stroke-width="1"   stroke-linecap="round" opacity=".35"/>
+          <line x1="8"  y1="8"  x2="16" y2="16" stroke="var(--teal)" stroke-width=".8" stroke-linecap="round" opacity=".2"/>
+          <line x1="36" y1="36" x2="44" y2="44" stroke="var(--teal)" stroke-width=".8" stroke-linecap="round" opacity=".2"/>
+        </svg>
+      </div>
+      <div class="boot-name">ATM NAVIGATOR</div>
+      <div class="boot-progress"><div class="boot-fill" id="boot-fill"></div></div>
+      <div class="boot-status" id="boot-status">LOADING KERNEL…</div>
+    </div>
+  </div>
+
+  <!-- Background atmosphere (aria-hidden, pointer-events: none) -->
+  <div class="bg-nebula"  aria-hidden="true"></div>
+  <div class="bg-grid"    aria-hidden="true"></div>
+
+  <!-- ══ SYSTEM HEADER ══ -->
+  <header class="sys-hdr" id="sys-hdr">
+    <div class="hdr-accent" aria-hidden="true"></div>
+    <div class="hdr-row">
+
+      <!-- Logo -->
+      <a class="logo" href="#console" aria-label="ATM Navigator home">
+        <svg class="logo-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14.5" stroke="var(--teal)" stroke-width="1.2"/>
+          <circle cx="16" cy="16" r="3" fill="var(--teal)"/>
+          <line x1="16" y1="1.5"  x2="16" y2="10"  stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="16" y1="22"   x2="16" y2="30.5" stroke="var(--teal)" stroke-width="1"   stroke-linecap="round" opacity=".4"/>
+          <line x1="1.5"  y1="16" x2="10"  y2="16"  stroke="var(--teal)" stroke-width="1"   stroke-linecap="round" opacity=".4"/>
+          <line x1="22"   y1="16" x2="30.5" y2="16"  stroke="var(--teal)" stroke-width="1"   stroke-linecap="round" opacity=".4"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-name">ATM Navigator</span>
+          <span class="logo-sub">AI Treasure Map · Idea OS</span>
+        </div>
+      </a>
+
+      <!-- System status -->
+      <div class="status-chip" aria-label="System online">
+        <span class="blink-dot" aria-hidden="true"></span>
+        SYSTEM ONLINE
+      </div>
+
+      <!-- Primary nav — desktop only -->
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-a active" href="#console">Console</a>
+        <a class="nav-a" href="#mission-output">Missions</a>
+        <a class="nav-a" href="#crew-section">Crew</a>
+        <a class="nav-a" href="#rank-section">Ranks</a>
+        <button class="nav-btn-profile">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Profile
+        </button>
+      </nav>
+
+      <!-- Mobile hamburger -->
+      <button class="mob-toggle" id="mob-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="mob-nav" id="mob-nav" hidden>
+      <a class="nav-a" href="#console">Console</a>
+      <a class="nav-a" href="#mission-output">Missions</a>
+      <a class="nav-a" href="#crew-section">Crew Network</a>
+      <a class="nav-a" href="#rank-section">Ranks</a>
+    </div>
+  </header>
+
+  <!-- ══ TELEMETRY STRIP ══ -->
+  <div class="telem-strip" role="status" aria-label="System telemetry">
+    <div class="telem-row">
+      <div class="telem-unit">
+        <span class="tk">MISSIONS LAUNCHED</span>
+        <span class="tv" id="ctr-missions">—</span>
+      </div>
+      <div class="telem-sep" aria-hidden="true"></div>
+      <div class="telem-unit">
+        <span class="tk">ACTIVE CREW</span>
+        <span class="tv">148</span>
+      </div>
+      <div class="telem-sep" aria-hidden="true"></div>
+      <div class="telem-unit">
+        <span class="tk">NODES MAPPED</span>
+        <span class="tv">17,046</span>
+      </div>
+      <div class="telem-sep" aria-hidden="true"></div>
+      <div class="telem-unit">
+        <span class="tk">MISSION PATHS</span>
+        <span class="tv">12 Variants</span>
+      </div>
+      <div class="telem-unit telem-clock">
+        <span class="tk">UTC</span>
+        <span class="tv" id="utc-clock">--:--:--</span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ══════════════════════════════════════════
+         SYS-01 · MISSION GENERATOR CONSOLE
+    ══════════════════════════════════════════ -->
+    <section class="pg-section console-section" id="console" aria-label="Mission Generator Console">
+      <div class="pg-wrap">
+
+        <div class="section-head">
+          <div class="sys-tag">SYS — 01</div>
+          <h1 class="section-title">Mission Generator Console</h1>
+          <p class="section-desc">Define your objective. Select parameters. The system generates a complete navigation path, tool stack, and ready-to-deploy command scripts.</p>
+        </div>
+
+        <div class="console-panel" role="form" aria-label="Mission parameters">
+
+          <!-- Objective input -->
+          <div class="obj-section">
+            <div class="field-label">
+              <span class="mono-prefix">CMD://</span>
+              <label for="mission-input">Mission Objective</label>
+            </div>
+            <div class="input-shell" id="input-shell">
+              <span class="input-caret" aria-hidden="true">▸</span>
+              <input
+                id="mission-input"
+                class="mission-input"
+                type="text"
+                placeholder="Describe your idea — AI YouTube channel, SaaS product, automation pipeline…"
+                maxlength="120"
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="ex-chips"
+              />
+              <span class="char-count" id="char-count" aria-live="polite">0 / 120</span>
+            </div>
+            <div class="ex-chips" id="ex-chips" aria-label="Quick-launch examples">
+              <span class="ex-label">Quick-launch ›</span>
+              <button class="ex-chip">AI YouTube channel</button>
+              <button class="ex-chip">Podcast automation</button>
+              <button class="ex-chip">Indie SaaS idea</button>
+              <button class="ex-chip">Write a book with AI</button>
+              <button class="ex-chip">Social content engine</button>
+              <button class="ex-chip">Python script automation</button>
+            </div>
+          </div>
+
+          <!-- Parameter grid -->
+          <div class="param-grid">
+
+            <fieldset class="param-col">
+              <legend class="param-legend"><span class="param-n">01</span> Mission Type</legend>
+              <div class="type-grid" id="type-grid"></div>
+            </fieldset>
+
+            <fieldset class="param-col">
+              <legend class="param-legend"><span class="param-n">02</span> Clearance Level</legend>
+              <div class="stack-list" id="level-grid"></div>
+            </fieldset>
+
+            <fieldset class="param-col">
+              <legend class="param-legend"><span class="param-n">03</span> Resource Allocation</legend>
+              <div class="stack-list" id="budget-grid"></div>
+            </fieldset>
+
+          </div>
+
+          <!-- Launch bar -->
+          <div class="launch-bar">
+            <div class="launch-readout" aria-live="polite">
+              <span class="rdot idle" id="rdot" aria-hidden="true"></span>
+              <span id="rtxt" class="rtxt">Awaiting mission parameters…</span>
+            </div>
+            <div class="sel-chips" id="sel-chips"></div>
+            <button class="btn-generate" id="btn-generate" disabled aria-disabled="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              GENERATE MISSION PATH
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SYS-02–05 · MISSION PATH OUTPUT
+         Hidden until generated
+    ══════════════════════════════════════════ -->
+    <section class="pg-section mission-output-section" id="mission-output" hidden aria-label="Mission Path Output">
+      <div class="pg-wrap">
+
+        <!-- Mission briefing banner -->
+        <div class="mission-banner" id="mission-banner">
+          <div class="banner-grid-bg" aria-hidden="true"></div>
+          <div class="mb-left">
+            <div class="mb-icon" id="mb-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div class="mb-info">
+              <div class="mb-sys-tag">ACTIVE MISSION · SYS-02</div>
+              <div class="mb-name" id="mb-name">Mission Name</div>
+              <div class="mb-tags" id="mb-tags"></div>
+            </div>
+          </div>
+          <div class="mb-right">
+            <div class="mb-stat"><span class="mbs-k">NODES</span><span class="mbs-v">06</span></div>
+            <div class="mb-stat"><span class="mbs-k">STATUS</span><span class="mbs-v live-pulse">LIVE</span></div>
+          </div>
+        </div>
+
+        <!-- NODE TIMELINE -->
+        <div class="section-head section-head--sm">
+          <div class="sys-tag">SYS — 03</div>
+          <h2 class="section-title">Mission Path · Navigation Nodes</h2>
+          <p class="section-desc">Execute nodes in sequence. Each contains a tool recommendation, command script, and estimated completion time.</p>
+        </div>
+
+        <div class="node-timeline" id="node-timeline" role="list" aria-label="Navigation nodes"></div>
+
+        <!-- COMMAND SCRIPTS -->
+        <div class="section-head section-head--sm">
+          <div class="sys-tag">SYS — 04</div>
+          <h2 class="section-title">Command Scripts</h2>
+          <p class="section-desc">Ready-to-deploy AI prompts, pre-loaded with your mission objective. Copy and execute in any AI tool.</p>
+        </div>
+
+        <div class="scripts-stack" id="scripts-stack" role="list" aria-label="Command scripts"></div>
+
+        <!-- MISSION OUTPUT PANEL -->
+        <div class="section-head section-head--sm">
+          <div class="sys-tag">SYS — 05</div>
+          <h2 class="section-title">Mission Output</h2>
+        </div>
+
+        <div id="output-wrap"></div>
+
+        <!-- Action row -->
+        <div class="action-row">
+          <button class="abtn primary" id="btn-launch">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+            Launch Mission
+          </button>
+          <button class="abtn secondary" id="btn-save">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            Save to Library
+          </button>
+          <button class="abtn ghost" id="btn-reset">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            New Mission
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SYS-06 · CREW NETWORK
+    ══════════════════════════════════════════ -->
+    <section class="pg-section crew-section" id="crew-section" aria-label="Crew Network">
+      <div class="pg-wrap">
+
+        <div class="section-head">
+          <div class="sys-tag">SYS — 06</div>
+          <h2 class="section-title">Crew Network</h2>
+          <p class="section-desc">A global network of Specialists ready to embed in your mission. Filter by rank, role, and skill set.</p>
+        </div>
+
+        <div class="crew-filter-bar" role="toolbar" aria-label="Filter crew">
+          <button class="cf-btn active" data-filter="all">All Crew</button>
+          <button class="cf-btn" data-filter="explorer">Explorers</button>
+          <button class="cf-btn" data-filter="builder">Builders</button>
+          <button class="cf-btn" data-filter="architect">Architects</button>
+        </div>
+
+        <div class="crew-grid" id="crew-grid" role="list" aria-label="Crew members"></div>
+
+        <div class="crew-join-cta">
+          <div>
+            <div class="cta-h">Apply to the Crew Network</div>
+            <div class="cta-p">List your skills, earn rank insignias, and get matched to missions that fit your expertise.</div>
+          </div>
+          <button class="abtn primary">Apply as Specialist
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SYS-07 · RANK INSIGNIAS
+    ══════════════════════════════════════════ -->
+    <section class="pg-section rank-section" id="rank-section" aria-label="Rank and Badge System">
+      <div class="pg-wrap">
+
+        <div class="section-head">
+          <div class="sys-tag">SYS — 07</div>
+          <h2 class="section-title">Rank Insignias</h2>
+          <p class="section-desc">Earn badges through mission completion, reputation signals, and library contributions. Each rank unlocks new platform capabilities.</p>
+        </div>
+
+        <div class="rank-grid" role="list">
+
+          <article class="rank-card" role="listitem" data-rank="explorer">
+            <div class="rk-top">
+              <div class="rk-orb" aria-hidden="true">
+                <!-- Compass / explore icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                </svg>
+              </div>
+              <div class="rk-meta">
+                <div class="rk-num">RANK 01</div>
+                <div class="rk-name">Explorer</div>
+              </div>
+            </div>
+            <div class="rk-req">Entry level · First mission launched</div>
+            <div class="rk-perks">
+              <span class="ptag">Mission Generator</span>
+              <span class="ptag">Command Scripts</span>
+              <span class="ptag">Basic Library</span>
+            </div>
+          </article>
+
+          <article class="rank-card" role="listitem" data-rank="builder">
+            <div class="rk-top">
+              <div class="rk-orb" aria-hidden="true">
+                <!-- Wrench icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+              </div>
+              <div class="rk-meta">
+                <div class="rk-num">RANK 02</div>
+                <div class="rk-name">Builder</div>
+              </div>
+            </div>
+            <div class="rk-req">5 missions · 1 reputation signal</div>
+            <div class="rk-perks">
+              <span class="ptag">Crew Matching</span>
+              <span class="ptag">Mission Library</span>
+              <span class="ptag">Custom Nodes</span>
+            </div>
+          </article>
+
+          <article class="rank-card" role="listitem" data-rank="engineer">
+            <div class="rk-top">
+              <div class="rk-orb" aria-hidden="true">
+                <!-- Settings gear icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+              </div>
+              <div class="rk-meta">
+                <div class="rk-num">RANK 03</div>
+                <div class="rk-name">Engineer</div>
+              </div>
+            </div>
+            <div class="rk-req">15 missions · Specialist listing active</div>
+            <div class="rk-perks">
+              <span class="ptag">Path Templates</span>
+              <span class="ptag">API Access</span>
+              <span class="ptag">Priority Match</span>
+            </div>
+          </article>
+
+          <article class="rank-card rank-card--featured" role="listitem" data-rank="architect">
+            <div class="rk-top">
+              <div class="rk-orb" aria-hidden="true">
+                <!-- Columns / landmark icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="3" y1="22" x2="21" y2="22"/>
+                  <line x1="6" y1="18" x2="6" y2="11"/>
+                  <line x1="10" y1="18" x2="10" y2="11"/>
+                  <line x1="14" y1="18" x2="14" y2="11"/>
+                  <line x1="18" y1="18" x2="18" y2="11"/>
+                  <polygon points="12 2 20 7 4 7"/>
+                </svg>
+              </div>
+              <div class="rk-meta">
+                <div class="rk-num">RANK 04</div>
+                <div class="rk-name">Architect</div>
+              </div>
+            </div>
+            <div class="rk-req">30 missions · 10 reputation signals</div>
+            <div class="rk-perks">
+              <span class="ptag">Design Paths</span>
+              <span class="ptag">Mentor Badge</span>
+              <span class="ptag">Revenue Share</span>
+            </div>
+          </article>
+
+          <article class="rank-card" role="listitem" data-rank="master">
+            <div class="rk-top">
+              <div class="rk-orb" aria-hidden="true">
+                <!-- Star / award icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </div>
+              <div class="rk-meta">
+                <div class="rk-num">RANK 05</div>
+                <div class="rk-name">Master Architect</div>
+              </div>
+            </div>
+            <div class="rk-req">50+ missions · Verified Expert</div>
+            <div class="rk-perks">
+              <span class="ptag">Featured Profile</span>
+              <span class="ptag">Library Curator</span>
+              <span class="ptag">Platform Partner</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ SYSTEM FOOTER ══ -->
+  <footer class="sys-footer">
+    <div class="ftr-row">
+      <div class="ftr-brand">
+        <span class="ftr-logo-name">ATM Navigator</span>
+        <span class="ftr-logo-sub">Idea Operating System · v2.0</span>
+      </div>
+      <nav class="ftr-links" aria-label="Footer navigation">
+        <a href="#">Documentation</a>
+        <a href="#">API Reference</a>
+        <a href="#">Mission Library</a>
+        <a href="#">Community</a>
+      </nav>
+      <div class="ftr-status">
+        <span class="blink-dot" aria-hidden="true"></span>
+        All systems operational
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
